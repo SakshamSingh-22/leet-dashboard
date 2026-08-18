@@ -1,0 +1,845 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  background: #f5f7fb;
+  color: #1f2937;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* =========================
+   APP
+========================= */
+
+.app {
+  min-height: 100vh;
+  padding: 50px 20px 80px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.title {
+  margin: 0;
+
+  font-size: 42px;
+  font-weight: 800;
+
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  margin-top: 10px;
+
+  color: #6b7280;
+  font-size: 16px;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-box {
+  max-width: 650px;
+
+  display: flex;
+
+  gap: 10px;
+
+  margin: 0 auto 35px;
+}
+
+.search-box input {
+  flex: 1;
+
+  height: 52px;
+
+  padding: 0 18px;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 12px;
+
+  outline: none;
+
+  background: white;
+
+  font-size: 16px;
+
+  transition: 0.2s;
+}
+
+.search-box input:focus {
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.search-box button {
+  height: 52px;
+
+  padding: 0 28px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #2563eb;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.search-box button:hover {
+  background: #1d4ed8;
+}
+
+.search-box button:disabled {
+  opacity: 0.7;
+
+  cursor: not-allowed;
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.error {
+  max-width: 650px;
+
+  margin: 0 auto 25px;
+
+  padding: 14px 18px;
+
+  border-radius: 10px;
+
+  background: #fee2e2;
+
+  color: #b91c1c;
+
+  text-align: center;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 32px;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.06);
+
+  margin-bottom: 22px;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-header {
+  text-align: center;
+
+  margin-bottom: 30px;
+}
+
+.profile-header h2 {
+  margin: 0 0 10px;
+
+  font-size: 30px;
+
+  font-weight: 750;
+}
+
+.profile-header p {
+  margin: 5px 0;
+
+  color: #6b7280;
+
+  font-size: 15px;
+}
+
+/* =========================
+   TOTAL SOLVED
+========================= */
+
+.total-solved {
+  text-align: center;
+
+  margin-bottom: 35px;
+}
+
+.total-number {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: baseline;
+
+  gap: 5px;
+}
+
+.total-number span {
+  font-size: 58px;
+
+  font-weight: 800;
+
+  letter-spacing: -2px;
+}
+
+.total-number small {
+  font-size: 25px;
+
+  color: #9ca3af;
+}
+
+.total-solved p {
+  margin: 6px 0 0;
+
+  color: #6b7280;
+
+  font-size: 15px;
+}
+
+/* =========================
+   DIFFICULTY GRID
+========================= */
+
+.stats-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 18px;
+}
+
+/* =========================
+   STAT CARD
+========================= */
+
+.stat-card {
+  padding: 28px 20px;
+
+  border-radius: 18px;
+
+  text-align: center;
+}
+
+.stat-card h3 {
+  margin: 0;
+
+  font-size: 20px;
+
+  font-weight: 700;
+}
+
+/* =========================
+   EASY / MEDIUM / HARD
+========================= */
+
+.easy {
+  background: #ecfdf5;
+}
+
+.medium {
+  background: #fffbeb;
+}
+
+.hard {
+  background: #fef2f2;
+}
+
+/* =========================
+   CIRCULAR PROGRESS
+========================= */
+
+.progress-circle {
+  width: 155px;
+
+  height: 155px;
+
+  margin: 22px auto;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  position: relative;
+
+  background:
+    conic-gradient(
+      #22c55e var(--progress),
+      #dcfce7 var(--progress)
+    );
+}
+
+/* Inner circle */
+
+.progress-circle::before {
+  content: "";
+
+  position: absolute;
+
+  width: 116px;
+
+  height: 116px;
+
+  border-radius: 50%;
+
+  background: white;
+}
+
+/* Easy */
+
+.easy .progress-circle {
+  background:
+    conic-gradient(
+      #22c55e var(--progress),
+      #bbf7d0 var(--progress)
+    );
+}
+
+/* Medium */
+
+.medium .progress-circle {
+  background:
+    conic-gradient(
+      #f59e0b var(--progress),
+      #fde68a var(--progress)
+    );
+}
+
+/* Hard */
+
+.hard .progress-circle {
+  background:
+    conic-gradient(
+      #ef4444 var(--progress),
+      #fecaca var(--progress)
+    );
+}
+
+/* Percentage */
+
+.circle-content {
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.circle-content strong {
+  font-size: 27px;
+
+  font-weight: 800;
+}
+
+/* =========================
+   SOLVED COUNT
+========================= */
+
+.solved-count {
+  margin: 0;
+
+  font-size: 25px;
+
+  font-weight: 750;
+}
+
+.solved-count span {
+  color: #6b7280;
+
+  font-size: 15px;
+
+  font-weight: 500;
+}
+
+.difficulty-label {
+  margin: 5px 0 0;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+/* =========================
+   SECTION HEADER
+========================= */
+
+.section-header {
+  margin-bottom: 25px;
+}
+
+.section-header h2 {
+  margin: 0;
+
+  font-size: 25px;
+}
+
+.section-header p {
+  margin: 6px 0 0;
+
+  color: #6b7280;
+
+  font-size: 14px;
+}
+
+/* =========================
+   ACTIVITY
+========================= */
+
+.activity-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 15px;
+
+  margin-bottom: 30px;
+}
+
+.activity-stat {
+  padding: 20px;
+
+  border-radius: 14px;
+
+  background: #f8fafc;
+
+  text-align: center;
+}
+
+.activity-stat strong {
+  display: block;
+
+  font-size: 30px;
+
+  font-weight: 800;
+}
+
+.activity-stat span {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #6b7280;
+
+  font-size: 13px;
+}
+
+/* =========================
+   CALENDAR
+========================= */
+
+.calendar-container {
+  width: 100%;
+
+  overflow-x: auto;
+
+  padding-bottom: 10px;
+}
+
+.calendar {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 5px;
+
+  min-width: 650px;
+}
+
+.day {
+  width: 14px;
+
+  height: 14px;
+
+  border-radius: 3px;
+
+  background: #22c55e;
+
+  cursor: pointer;
+
+  transition: transform 0.15s;
+}
+
+.day:hover {
+  transform: scale(1.3);
+}
+
+/* =========================
+   CALENDAR LEGEND
+========================= */
+
+.calendar-legend {
+  display: flex;
+
+  justify-content: flex-end;
+
+  align-items: center;
+
+  gap: 5px;
+
+  margin-top: 12px;
+
+  color: #6b7280;
+
+  font-size: 12px;
+}
+
+.legend-box {
+  width: 13px;
+
+  height: 13px;
+
+  border-radius: 3px;
+}
+
+.legend-box.low {
+  background: #dcfce7;
+}
+
+.legend-box.medium {
+  background: #86efac;
+}
+
+.legend-box.high {
+  background: #4ade80;
+}
+
+.legend-box.very-high {
+  background: #16a34a;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badges {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 30px;
+}
+
+.badge {
+  width: 145px;
+
+  text-align: center;
+
+  padding: 15px;
+
+  border-radius: 15px;
+
+  background: #f8fafc;
+
+  transition: 0.2s;
+}
+
+.badge:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.badge-image {
+  width: 95px;
+
+  height: 95px;
+
+  margin: 0 auto 10px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.badge img {
+  width: 90px;
+
+  height: 90px;
+
+  object-fit: contain;
+}
+
+.badge p {
+  margin: 5px 0;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.badge small {
+  color: #9ca3af;
+
+  font-size: 11px;
+}
+
+.no-badges {
+  color: #6b7280;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+  .app {
+    padding: 30px 15px 50px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box button {
+    width: 100%;
+  }
+
+  .card {
+    padding: 22px 18px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .badges {
+    justify-content: center;
+  }
+
+  .total-number span {
+    font-size: 48px;
+  }
+
+}
+/* =========================
+   THEME TOGGLE
+========================= */
+
+.app {
+  min-height: 100vh;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.top-bar {
+  position: relative;
+}
+
+.theme-button {
+  position: absolute;
+
+  right: 0;
+  top: 10px;
+
+  width: 45px;
+  height: 45px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: white;
+
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.08);
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.theme-button:hover {
+  transform: scale(1.08);
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+.app.dark {
+  background: #0f172a;
+
+  color: #f8fafc;
+}
+
+.app.dark .title {
+  color: #f8fafc;
+}
+
+.app.dark .subtitle {
+  color: #94a3b8;
+}
+
+.app.dark .card {
+  background: #1e293b;
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+.app.dark .profile-header p {
+  color: #94a3b8;
+}
+
+.app.dark .total-solved p {
+  color: #94a3b8;
+}
+
+.app.dark .total-number small {
+  color: #64748b;
+}
+
+
+/* Search */
+
+.app.dark .search-box input {
+  background: #1e293b;
+
+  border-color: #334155;
+
+  color: #f8fafc;
+}
+
+.app.dark .search-box input::placeholder {
+  color: #64748b;
+}
+
+.app.dark .search-box input:focus {
+  border-color: #60a5fa;
+
+  box-shadow:
+    0 0 0 3px rgba(96, 165, 250, 0.15);
+}
+
+
+/* Theme button */
+
+.app.dark .theme-button {
+  background: #1e293b;
+
+  color: #f8fafc;
+
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Difficulty cards */
+
+.app.dark .easy {
+  background: #052e1a;
+}
+
+.app.dark .medium {
+  background: #3b2a05;
+}
+
+.app.dark .hard {
+  background: #3b0a0a;
+}
+
+
+/* Difficulty text */
+
+.app.dark .solved-count span {
+  color: #94a3b8;
+}
+
+.app.dark .difficulty-label {
+  color: #94a3b8;
+}
+
+
+/* Circle centers */
+
+.app.dark .progress-circle::before {
+  background: #1e293b;
+}
+
+
+/* Section text */
+
+.app.dark .section-header p {
+  color: #94a3b8;
+}
+
+
+/* Badges */
+
+.app.dark .badge {
+  background: #0f172a;
+}
+
+.app.dark .badge small {
+  color: #64748b;
+}
+
+.app.dark .no-badges {
+  color: #94a3b8;
+}
